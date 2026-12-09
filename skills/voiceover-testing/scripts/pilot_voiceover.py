@@ -266,11 +266,16 @@ def enter_web_content(mac, receipt):
     default = DOCUMENT_APPS[receipt["app"]] if "app" in receipt else WEB_AREA
     markers = [m.lower() for m in receipt.get("web_area_markers") or default]
     gesture(mac, receipt, "tell vo cursor to move to first item")
-    for _ in range(12):
-        mac.sleep(0.3)
-        if any(m in last_phrase(mac).lower() for m in markers):
-            return act(mac, receipt, "tell vo cursor to move into item")
-        gesture(mac, receipt, "tell vo cursor to move right")
+    attempts = 2 if receipt.get("browser") == "Safari" else 1
+    for attempt in range(attempts):
+        if attempt:
+            # Safari peut maintenir les déplacements dans sa barre d’outils.
+            gesture(mac, receipt, "tell vo cursor to move out of item")
+        for _ in range(12):
+            mac.sleep(0.3)
+            if any(m in last_phrase(mac).lower() for m in markers):
+                return act(mac, receipt, "tell vo cursor to move into item")
+            gesture(mac, receipt, "tell vo cursor to move right")
     return act(mac, receipt, "tell vo cursor to move to first item")
 
 
@@ -426,7 +431,8 @@ def main(argv=None, mac=None):
     )
     parser.add_argument("--max", type=int, default=80, help="Maximum moves for find")
     parser.add_argument(
-        "command", choices=["first", "next", "prev", "into", "out", "activate", "find", "last"]
+        "command",
+        choices=["first", "next", "prev", "into", "out", "activate", "find", "last"],
     )
     parser.add_argument(
         "words", nargs="*", help="find, activate: name, then other required words"

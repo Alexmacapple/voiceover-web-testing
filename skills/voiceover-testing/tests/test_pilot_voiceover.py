@@ -320,6 +320,50 @@ class PilotTest(unittest.TestCase):
         self.assertEqual(mac.actions, ["perform action"])
         self.assertEqual(self.rows()[-1]["vo_cursor_before"], "Se connecter")
 
+    def test_safari_sort_de_la_barre_outils_pour_retrouver_un_volet_unique(self):
+        summary = ["Informations pratiques, condensé, résumé"]
+        details = ["Informations pratiques, condensé, détails"]
+        toolbar = [[f"commande Safari {i}"] for i in range(13)]
+        page = [["Renseignements de visite, titre"], summary, details, [EXIT]]
+        mac = FakeMac(
+            moves=toolbar
+            + [["sur barre d’outils"], ["contenu web"]]
+            + page
+            + [["contenu web"]]
+            + page[:2]
+            + [["Informations pratiques, étendu"]],
+        )
+        self.assertEqual(
+            self.run_pilot(mac, "find", "Informations pratiques", "résumé"), 0
+        )
+        self.assertEqual(self.rows()[-1]["matches"], 1)
+        self.assertIn("move out of item", mac.actions)
+        self.assertEqual(
+            self.run_pilot(mac, "activate", "Informations pratiques", "résumé"), 0
+        )
+        self.assertEqual(mac.actions.count("perform action"), 1)
+
+    def test_deux_volets_de_meme_nom_et_role_restent_incertains(self):
+        summary = ["Informations pratiques, condensé, résumé"]
+        mac = FakeMac(
+            moves=[
+                ["contenu web"],
+                ["Renseignements de visite, titre"],
+                summary,
+                ["Informations pratiques, condensé, détails"],
+                summary,
+                [EXIT],
+            ]
+        )
+        self.assertEqual(
+            self.run_pilot(mac, "find", "Informations pratiques", "résumé"), 8
+        )
+        self.assertEqual(self.rows()[-1]["matches"], 2)
+        self.assertEqual(
+            self.run_pilot(mac, "activate", "Informations pratiques", "résumé"), 8
+        )
+        self.assertNotIn("perform action", mac.actions)
+
     def test_activation_sans_recherche_prealable_refusee(self):
         mac = FakeMac(moves=[["Il y a un problème"]], under_cursor="Se connecter")
         self.assertEqual(self.run_pilot(mac, *ACTIVATE), 8)

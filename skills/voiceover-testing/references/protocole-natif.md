@@ -35,7 +35,7 @@ que macOS présente réellement. Ne pas réinitialiser TCC, accorder l’accès 
 au disque ou élargir l’accessibilité pour résoudre une collecte refusée. Respecter
 les approbations natives et les confirmations exigées par les outils disponibles.
 Toute saisie de mot de passe/Touch ID est effectuée par l’utilisateur dans macOS.
-Une demande « teste le site » ne supprime pas les règles d’autorisation des outils.
+Une demande « teste le site » reste soumise aux règles d’autorisation des outils.
 
 ## Lire la sortie
 
@@ -138,6 +138,13 @@ non prouvée. `activate` exige que la dernière ligne du journal soit ce `find`
 réussi, sur les mêmes mots, le même reçu et le même onglet, et que le texte
 sous le curseur porte encore le nom. Sinon code 8 et aucune activation.
 
+Si la recherche de la zone web reste dans les commandes de Safari, le pilote
+sort du groupe courant et refait une recherche bornée. Pour un volet
+`details/summary`, préciser le rôle entendu sur la commande du volet. Dans
+Safari en français, `find "Informations pratiques" résumé` vise la commande
+annoncée comme « résumé », tandis que « détails » désigne son conteneur.
+Deux commandes « résumé » portant le même nom déclenchent toujours le refus.
+
 Après un code 5 ou 8, le message dit quoi faire à la main : la personne fait le
 geste, l’agent poursuit l’observation avec `next`, `prev` ou le collecteur, et
 marque « non exécutées » les étapes qu’il n’a pas jouées.
@@ -152,10 +159,11 @@ séparément le texte sous le curseur VoiceOver (`vo_cursor`) et sous le curseur
 clavier (`keyboard_cursor`). La capture assemble les fragments pendant un peu
 plus d’une seconde ; une annonce plus longue peut être tronquée.
 
-Limites non vérifiées sur un Mac avec VoiceOver actif : format réel du texte
-sous le curseur, annonce de fin de zone web en milieu de page, durée d’un
-`find` désormais doublé par le retour. Ces gardes n’ont tourné qu’en
-simulation.
+Avec Safari 26.5.2 et VoiceOver 10 en français sur le MacBook Pro, le pilote
+a ouvert un volet unique et refusé l’activation de deux volets homonymes.
+La qualification reste liée à la page et à la configuration testées.
+Relever le format du texte sous le curseur, le repère natif de fin de zone
+et la durée de `find` pendant la recette.
 
 ## Nettoyage vérifié
 
