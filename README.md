@@ -26,6 +26,12 @@ Le skill et sa documentation sont rédigés en français. Le besoin auquel il r�
 
 Les versions de macOS et de VoiceOver ne sont pas qualifiées : le skill demande de les relever dans chaque reçu de session. Deux essais réels ont eu lieu le 20 novembre 2026, sur la page de démonstration (macOS 27, Safari 27, VoiceOver en français). Le premier a distingué la page correcte du témoin négatif par la position du curseur VoiceOver. Le second, sur la variante DSFR, n’a abouti que pour le cas correct : VoiceOver s’est arrêté pendant le cas défaillant. Deux autres, le 25 novembre 2026 (macOS 26.5.2, VoiceOver 10), ont porté sur un PDF balisé dans Aperçu : structure annoncée, témoin non balisé appauvri, titre de fenêtre réduit au nom du fichier ; détails dans `skills/voiceover-testing/references/documents.md`.
 
+Trois recettes natives sous Safari (macOS et Safari 26.5.2, VoiceOver 10 en français) ont fait l’objet d’un bilan le 9 décembre 2026, dans les issues :
+
+- [garde d’onglet et d’élément](https://github.com/Alexmacapple/voiceover-web-testing/issues/3) : annonce native sur la cible confirmée ; code 5 et aucun geste devant un onglet distinct de même titre, puis devant deux onglets de même titre et de même adresse ; code 8 et aucune activation devant deux boutons « Se connecter » ;
+- [rejeu du formulaire](https://github.com/Alexmacapple/voiceover-web-testing/issues/2) : neuf essais exploitables sur dix ; focus arrivé sur le récapitulatif 5 fois sur 5 pour la page correcte, resté sur « Se connecter » 4 fois sur 4 pour le témoin négatif ; dixième essai non concluant ;
+- [contenu replié (`details` et `summary`)](https://github.com/Alexmacapple/voiceover-web-testing/issues/1) : preuve partielle ; le texte cherché figure dans les captures des deux témoins et n’a pas été relevé sur les deux variantes masquées ; fermeture du volet et témoin final du dernier passage incomplets.
+
 ## Installation
 
 Copier le dossier `skills/voiceover-testing/` :
